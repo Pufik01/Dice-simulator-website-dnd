@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="3D Симулятор бросков кубиков для D&D" />
+  <title>🎲 Dice Simulator</title>
+  <!--
+    ИКОНКА САЙТА:
+    Сейчас стоит favicon.png из public/.
+    Лучшие места найти красивую D20 иконку:
+      1. https://game-icons.net/1x1/lorc/dice-twenty-faces-twenty.html  ← лучший вариант
+      2. https://www.svgrepo.com/search/d20  (скачай SVG, конвертируй на favicon.io)
+      3. https://flaticon.com → поиск "d20 dice"
+    Конвертируй SVG → ICO/PNG на https://favicon.io/favicon-converter/
+    Положи файл в public/favicon.png (или favicon.ico)
+  -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="bg-grid"></div>
+
+  <main class="app">
+    <header class="app-header">
+      <div class="header-ornament">✦</div>
+      <h1 class="app-title">Dice Simulator</h1>
+      <p class="app-subtitle">3D симулятор для D&D и настольных игр</p>
+      <div class="header-btns">
+        <!--
+          МУЗЫКА:
+          1. Найди mp3 на freesound.org (поиск "fantasy tavern ambient") или mubert.com
+          2. Положи файл в папку: public/music/ambient.mp3
+          3. Нажми эту кнопку 🎵 — музыка включится
+        -->
+        <button id="music-toggle" class="music-toggle" title="Включить музыку">🎵</button>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Тема">🌙</button>
+      </div>
+    </header>
+
+    <section class="quote-panel glass-card">
+      <div class="quote-inner">
+        <span class="quote-icon">🎭</span>
+        <p class="quote-text" id="quote-text">Загружаем мудрость авантюриста...</p>
+      </div>
+      <button class="quote-btn" id="quote-btn" title="Другая цитата">🎲</button>
+    </section>
+
+    <section class="controls-panel glass-card">
+      <div class="control-group">
+        <label for="dice-type">Тип кубика</label>
+        <div class="select-wrapper">
+          <select id="dice-type">
+            <option value="d4">D4 — Тетраэдр (4 грани)</option>
+            <option value="d6" selected>D6 — Куб (6 граней)</option>
+            <option value="d8">D8 — Октаэдр (8 граней)</option>
+            <option value="d10">D10 — Декаэдр (10 граней)</option>
+            <option value="d12">D12 — Додекаэдр (12 граней)</option>
+            <option value="d20">D20 — Икосаэдр (20 граней)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="dice-count">Количество</label>
+        <div class="count-wrapper">
+          <button class="count-btn" id="count-minus" aria-label="Меньше">−</button>
+          <input type="number" id="dice-count" min="1" max="6" value="1" />
+          <button class="count-btn" id="count-plus"  aria-label="Больше">+</button>
+        </div>
+      </div>
+
+      <button id="roll-btn" class="roll-button">
+        <span class="roll-icon">⚄</span>
+        <span>Бросить</span>
+      </button>
+    </section>
+
+    <section class="dice-arena" id="dice-arena">
+      <div class="empty-state">
+        <span class="empty-icon">⚄</span>
+        <span>Нажми «Бросить» чтобы начать</span>
+      </div>
+    </section>
+
+    <div class="result-container" id="result-container" style="display:none;">
+      <div class="result-inner">
+        <span class="result-label">Результат</span>
+        <span class="result-value" id="result-value">0</span>
+      </div>
+    </div>
+
+    <section class="history-panel glass-card">
+      <div class="history-header">
+        <span class="history-icon">📜</span>
+        <h2>История бросков</h2>
+      </div>
+      <div class="history-list" id="history-list">
+        <p class="history-empty">Здесь появятся твои броски</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/js/main.js"></script>
+  <script>
+    document.getElementById('count-minus').addEventListener('click', () => {
+      const i = document.getElementById('dice-count');
+      if (parseInt(i.value) > 1) i.value = parseInt(i.value) - 1;
+    });
+    document.getElementById('count-plus').addEventListener('click', () => {
+      const i = document.getElementById('dice-count');
+      if (parseInt(i.value) < 6) i.value = parseInt(i.value) + 1;
+    });
+  </script>
+</body>
+</html>

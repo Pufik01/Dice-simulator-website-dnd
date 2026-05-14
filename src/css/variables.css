@@ -1,0 +1,36 @@
+:root {
+  /* 🎨 Цветовая палитра (успокаивающие тона) */
+  --bg-page: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f0f4f8;
+  
+  --text-primary: #2d3748;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+
+  --accent-mint: #a8e6cf;
+  --accent-lavender: #c3aed6;
+  --accent-blue: #a2d5f2;
+  --accent-sand: #f4e4c1;
+  --accent-coral: #f4a5a5;
+  --accent-gray: #cbd5e0;
+
+  /* 📏 Отступы и размеры */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* 🎞 Анимации */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-smooth: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 🔤 Типографика */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
